@@ -37,7 +37,7 @@ It helps users track stock, get low-stock alerts, and manage items by category.
 #2B7ADB, #72BCD2, #98FB98, #FFFFFF
 
 ## Project Structure
-(paste the folder tree from Step 2)
+
 
 ## Author
 Aifaa Ibrahim Rasheed - Girls to Code 2026 # Inventra
