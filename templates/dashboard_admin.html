@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ session.name }}</h1>
+<div class="grid">
+  <div class="card stat"><h3>{{ total_items }}</h3><p>Total Items</p></div>
+  <div class="card stat blue"><h3>{{ total_quantity }}</h3><p>Units in Stock</p></div>
+  <div class="card stat green"><h3>{{ total_value }}</h3><p>Stock Value</p></div>
+  <div class="card stat"><h3>{{ low_stock_items|length }}</h3><p>Low Stock Alerts</p></div>
+  <div class="card stat blue"><h3>{{ total_users }}</h3><p>Total Users</p></div>
+  <div class="card stat green"><h3>{{ total_feedback }}</h3><p>Feedback Received</p></div>
+</div>
+
+<h2>Low Stock Items</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Code</th><th>Name</th><th>Qty</th><th>Status</th></tr>
+  {% for p in low_stock_items %}
+  <tr><td>{{ p.item_code }}</td><td>{{ p.name }}</td><td>{{ p.quantity }}</td>
+      <td><span class="badge badge-low">Low</span></td></tr>
+  {% else %}<tr><td colspan="4">All good! 🎉</td></tr>
+  {% endfor %}
+</table>
+</div>
+<h2>Recent Stock Activity</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Item</th><th>Change</th><th>Note</th><th>Time</th></tr>
+  {% for m in recent_movements %}
+  <tr><td>{{ m.product.name }}</td><td>{{ m.change }}</td><td>{{ m.note }}</td>
+      <td>{{ m.timestamp.strftime('%d %b %H:%M') }}</td></tr>
+  {% else %}<tr><td colspan="4">No activity yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

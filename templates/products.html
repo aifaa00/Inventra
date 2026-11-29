@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Inventory</h1>
+<form method="GET" style="display:flex;gap:10px;margin:16px 0">
+  <input name="q" id="search" placeholder="Search by name or code...">
+  <select name="category">
+    <option value="">All Categories</option>
+    {% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+  </select>
+  <button class="btn">Filter</button>
+</form>
+<div class="table-wrap">
+<table>
+  <tr><th>Code</th><th>Name</th><th>Category</th><th>Qty</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.item_code }}</td><td>{{ p.name }}</td>
+    <td>{{ p.category.name if p.category else '-' }}</td>
+    <td>{{ p.quantity }}</td><td>{{ p.unit_price }}</td>
+    <td>
+      {% if p.quantity == 0 %}<span class="badge badge-out">Out</span>
+      {% elif p.quantity <= p.reorder_level %}<span class="badge badge-low">Low</span>
+      {% else %}<span class="badge badge-ok">In Stock</span>{% endif %}
+    </td>
+    <td>
+      <form method="POST" action="{{ url_for('adjust_stock', pid=p.id) }}" style="display:inline-flex;gap:6px">
+        <input type="number" name="change" value="1" style="width:70px">
+        <button class="btn btn-soft btn-sm">Update</button>
+      </form>
+      <form method="POST" action="{{ url_for('delete_product', pid=p.id) }}" style="display:inline"
+            onsubmit="return confirm('Delete this item?')">
+        <button class="btn btn-danger btn-sm">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
