@@ -37,7 +37,28 @@ It helps users track stock, get low-stock alerts, and manage items by category.
 #2B7ADB, #72BCD2, #98FB98, #FFFFFF
 
 ## Project Structure
-
+Inventra/
+├── static/
+│   ├── css/
+│   │   └── style.css          # Custom styling and color theme
+│   ├── img/                   # Logos, icons, and static graphics
+│   └── js/
+│       └── main.js            # Frontend interactivity
+├── templates/
+│   ├── base.html              # Base layout template (navbar, footer)
+│   ├── categories.html        # Category management page
+│   ├── contact.html           # Contact page
+│   ├── dashboard_admin.html   # Admin dashboard
+│   ├── dashboard_user.html    # User dashboard
+│   ├── feedback.html          # Admin feedback view
+│   ├── index.html             # Home / landing page
+│   ├── login.html             # User login page
+│   ├── product_form.html      # Add / edit inventory item form
+│   ├── products.html          # Inventory list, search, and stock actions
+│   ├── register.html          # User registration page
+│   └── users.html             # Admin user management page
+├── .gitignore                 # Files and folders ignored by Git
+└── app.py                     # Main Flask application, routes, and models
 
 ## Author
 Aifaa Ibrahim Rasheed - Girls to Code 2026 # Inventra
